@@ -1,0 +1,23 @@
+name: Wake Up Kaggle
+on:
+  repository_dispatch:
+    types: [wake_up_command] # هادي هي الإشارة اللي غتجي من تيليغرام
+
+jobs:
+  start_kaggle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Setup Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.8'
+      - name: Install Kaggle API
+        run: pip install kaggle
+      - name: Run Kaggle Kernel
+        env:
+          KAGGLE_USERNAME: "ibrahimhung"
+          KAGGLE_KEY: "KGAT_288469fd0b64bc8007b3550534cd0469"
+        run: |
+          kaggle kernels push -p . # هادا هو الأمر اللي كيشعل السيرفر فـ Kaggle
